@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water and power saved · Caudal</title>
+<meta name="claude:search" content="Caudal's tracker of water and electricity saved by leaks found in small community water systems. Live counters of litres and kilowatt-hours, a 24-hour clock showing when the Esterones leak is shut off, a chart of savings since the leak was found on 14 December 2026, and a ledger of leaks. Also called impact page, progress page or savings dashboard.">
+<meta name="description" content="Water and pumping electricity saved so far by leaks found with Caudal, and how it is counted.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../caudal.css">
+</head>
+<body>
+<div class="wrap"><div class="bar">
+  <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="ring" d="M46.1 14.6A22 22 0 1 0 46.1 49.4" fill="none" stroke-width="7" stroke-linecap="round"/><path class="flow" d="M26 32h30" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="node" cx="26" cy="32" r="5.5"/></svg><span>caudal</span></a>
+  <nav><a href="../index.html#story">The story</a><a href="../index.html#kit">The kit</a><a href="../index.html#tech">Leak detection</a><a href="../index.html#education">Education</a><a href="../index.html#networks">Networks</a><a href="../impact/index.html">Water saved</a></nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">Impact</p>
+  <h1>Water and power saved</h1>
+  <p class="lede">Every leak found with Caudal goes in a ledger with its measured rate. Savings are counted only while that leak is shut off or repaired, and not before.</p>
+</div></header>
+
+<div class="band dark" style="margin-top:2rem"><div class="wrap">
+  <div class="ticker">
+    <div><p class="lab">Saved so far</p><span class="big" id="tk-l">0</span><span class="unit">litres of water</span></div>
+    <div><span class="big" id="tk-kwh">0</span><span class="unit">kWh of pumping electricity</span></div>
+    <div><span class="big" id="tk-kw">0</span><span class="unit">kW of pumping avoided right now</span></div>
+  </div>
+  <p class="state"><span class="dot" id="tk-dot"></span><span id="tk-state">Loading the counter.</span></p>
+</div></div>
+
+<main class="wrap">
+
+<section class="plain">
+  <p class="eyebrow">Today in Esterones</p>
+  <h2>The leak is found, but not yet repaired</h2>
+  <div class="read"><p>The leak on the Buena Vista main was dug up on 14 December 2026. Until the pipe is repaired, the leaking section is shut each night and opened for service by day. So the counter runs at night and pauses by day. When the repair is done it will run around the clock.</p></div>
+  <div id="clock" style="margin-top:1.4rem"></div>
+  <p class="note" style="margin-top:.6rem">One day in Costa Rica time. The marker is now. The nightly shut-off from 8 PM to 5 AM is assumed for every night since 14 December.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Since the leak was found</p>
+  <h2>Water saved, day by day</h2>
+  <div id="chart" style="margin-top:1rem"></div>
+  <p class="note" style="margin-top:.6rem">Solid line: counted so far. Dashed lines: the next two weeks if the nightly shut-off simply continues, and if the pipe were repaired today.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Why it matters</p>
+  <h2>One leak, compared with the whole village</h2>
+  <div id="bars" style="margin-top:1rem"></div>
+  <div class="three">
+    <div class="card"><span class="k">Per day, once repaired</span><p><b id="p-day"></b> of water and <b id="p-daykwh"></b> of pumping electricity, if the line is under pressure around the clock.</p></div>
+    <div class="card"><span class="k">Per year</span><p><b id="p-yr"></b> of water and <b id="p-yrkwh"></b>. These are upper figures: the leak rate was measured at night, when pressure is highest.</p></div>
+    <div class="card"><span class="k">Not counted here</span><p>The months of water and electricity lost before the leak was found, and the wear on a pump that ran 22 to 24 hours a day.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">The ledger</p>
+  <h2>Leaks found</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Network</th><th>Leak</th><th>Rate</th><th>Located</th><th>Status</th><th>Saved so far</th></tr></thead>
+    <tbody id="ledger"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <p class="eyebrow">Method</p>
+  <div class="read">
+  <h2>How this is counted</h2>
+  <p><b>Leak rate.</b> About 8 m³ an hour, from night tests on 9 and 12 December 2026: with the pump off, the fall of the tank level was timed with the leaking road open and then shut.</p>
+  <p><b>Water saved.</b> The leak rate multiplied by the hours the leak has been shut off or repaired. Hours when the line is open and still leaking count as zero.</p>
+  <p><b>Electricity saved.</b> 0.52 kWh for each cubic metre, because the Esterones pump draws about 5.4 kW to lift 10.4 m³ an hour to the tank.</p>
+  <p><b>Simulated, not metered.</b> The counter is arithmetic on a measured rate. There is no flow meter on the leak. A meter on the tank outlet is planned, and its readings will replace this estimate.</p>
+  <p class="note">The data behind this page is one small file, <a href="../savings.js">savings.js</a>.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">
+  <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="ring" d="M46.1 14.6A22 22 0 1 0 46.1 49.4" fill="none" stroke-width="7" stroke-linecap="round"/><path class="flow" d="M26 32h30" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="node" cx="26" cy="32" r="5.5"/></svg><span>caudal</span></a>
+  <div>Caudal is Spanish for a flow of water. Nothing on this site names households or shows individual bills.</div>
+</div></footer>
+
+<script src="../savings.js"></script>
+<script>
+(function(){
+  var S=window.CAUDAL_SAVINGS,H=3600e3,D=24*H,L=S.leaks[0];
+  var f0=new Intl.NumberFormat('en-US',{maximumFractionDigits:0}),f2=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),f1=new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+  var $=function(i){return document.getElementById(i)};
+  var css=function(v){return 'var(--'+v+')'};
+  function tick(){
+    var a=S.at(Date.now());
+    $('tk-l').textContent=f0.format(a.litres);$('tk-kwh').textContent=f2.format(a.kwh);$('tk-kw').textContent=f1.format(a.kw);
+    $('tk-dot').className='dot'+(a.rate>0?' on':'');
+    $('tk-state').textContent=L.repaired&&a.rate>0?'Counting now: the leak is repaired.':a.rate>0?'Counting now: the leaking section is shut for the night, so '+f1.format(a.rate)+' m³ an hour is not leaking.':'Paused: the line is open for daytime service and the leak is not yet repaired. Counting resumes at 8 PM Costa Rica time.';
+    var st=L.repaired?'<span class="pill live">Repaired</span>':'<span class="pill wait">Dug up, shut at night, not yet repaired</span>';
+    $('ledger').innerHTML='<tr><td>'+L.network+'</td><td>'+L.name+'</td><td class="s">'+L.rate+' m³/h</td><td class="s">14 Dec 2026</td><td>'+st+'</td><td class="s">'+f0.format(a.m3)+' m³ · '+f0.format(a.kwh)+' kWh</td></tr>';
+  }
+  /* 24-hour clock bar */
+  function clock(){
+    var p=L.periods[0],W=1000,x=function(h){return 20+h/24*(W-40)},now=new Date(Date.now()+L.utcOffset*H),h=now.getUTCHours()+now.getUTCMinutes()/60;
+    var s='<svg viewBox="0 0 1000 120" role="img" aria-label="24 hour bar: the leaking section is shut from 8 PM to 5 AM and open from 5 AM to 8 PM" style="width:100%;height:auto;display:block;font:500 13px var(--display)">';
+    if(L.repaired){s+='<rect x="20" y="36" width="960" height="40" rx="6" fill="'+css('live')+'"/>'}
+    else{s+='<rect x="20" y="36" width="960" height="40" rx="6" fill="'+css('warn')+'" opacity=".35"/>'
+      +'<rect x="'+x(0)+'" y="36" width="'+(x(p.endHour)-x(0))+'" height="40" fill="'+css('live')+'"/>'
+      +'<rect x="'+x(p.startHour)+'" y="36" width="'+(x(24)-x(p.startHour))+'" height="40" fill="'+css('live')+'"/>'
+      +'<text x="'+x(2.5)+'" y="61" text-anchor="middle" fill="#fff" font-weight="600">shut: saving</text>'
+      +'<text x="'+x(12.5)+'" y="61" text-anchor="middle" fill="'+css('ink')+'" font-weight="600">open for service: still leaking</text>'
+      +'<text x="'+x(22)+'" y="61" text-anchor="middle" fill="#fff" font-weight="600">shut: saving</text>'}
+    [0,5,8,12,16,20,24].forEach(function(t){s+='<text x="'+x(t)+'" y="98" text-anchor="'+(t==0?'start':t==24?'end':'middle')+'" fill="'+css('muted')+'">'+(t==0||t==24?'midnight':t==12?'noon':t<12?t+' AM':(t-12)+' PM')+'</text><path d="M'+x(t)+' 76v7" stroke="'+css('muted')+'"/>'});
+    s+='<path d="M'+x(h)+' 26V82" stroke="'+css('ink')+'" stroke-width="3"/><text x="'+x(h)+'" y="18" text-anchor="'+(h>21?'end':h<3?'start':'middle')+'" fill="'+css('ink')+'" font-weight="700">now</text></svg>';
+    $('clock').innerHTML=s;
+  }
+  /* cumulative chart */
+  function chart(){
+    var t0=Date.parse('2026-12-14T00:00:00-06:00'),now=Date.now(),t1=Math.max(now,t0+2*D)+14*D,W=1000,Ht=380,l=64,r=20,t=20,b=44;
+    var fut=function(ms,full){var m=S.at(now).m3;if(full)return m+(ms-now)/H*L.rate;return S.at(ms).m3};
+    var ymax=Math.max(fut(t1,true),10),X=function(ms){return l+(ms-t0)/(t1-t0)*(W-l-r)},Y=function(v){return Ht-b-v/ymax*(Ht-t-b)};
+    var step=ymax>2000?1000:ymax>800?500:ymax>300?200:100,s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Cumulative water saved since 14 December 2026" style="width:100%;height:auto;display:block;font:500 13px var(--display)">';
+    for(var v=0;v<=ymax;v+=step)s+='<path d="M'+l+' '+Y(v)+'H'+(W-r)+'" stroke="'+css('line')+'"/><text x="'+(l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" fill="'+css('muted')+'">'+f0.format(v)+'</text>';
+    s+='<text x="'+l+'" y="12" fill="'+css('muted')+'">m³ saved</text>';
+    var days=Math.round((t1-t0)/D),every=days>40?14:days>20?4:2;
+    for(var d=0;d<=days;d+=every){var ms=t0+d*D,dt=new Date(ms+L.utcOffset*H);s+='<text x="'+X(ms)+'" y="'+(Ht-b+20)+'" text-anchor="middle" fill="'+css('muted')+'">'+dt.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getUTCMonth()]+'</text>'}
+    var line=function(a,bb,fn){var pts=[];for(var ms=a;ms<=bb;ms+=H)pts.push(X(ms).toFixed(1)+' '+Y(fn(ms)).toFixed(1));pts.push(X(bb).toFixed(1)+' '+Y(fn(bb)).toFixed(1));return 'M'+pts.join('L')};
+    s+='<path d="'+line(now,t1,function(ms){return fut(ms,true)})+'" fill="none" stroke="'+css('live')+'" stroke-width="2.5" stroke-dasharray="7 6"/>';
+    if(!L.repaired)s+='<path d="'+line(now,t1,function(ms){return fut(ms,false)})+'" fill="none" stroke="'+css('accent')+'" stroke-width="2.5" stroke-dasharray="7 6"/>';
+    s+='<path d="'+line(t0,now,function(ms){return S.at(ms).m3})+'" fill="none" stroke="'+css('accent')+'" stroke-width="4" stroke-linejoin="round"/>';
+    s+='<circle cx="'+X(now)+'" cy="'+Y(S.at(now).m3)+'" r="6" fill="'+css('accent')+'"/><text x="'+(X(now)+10)+'" y="'+(Y(S.at(now).m3)-14)+'" fill="'+css('ink')+'" font-weight="700">now: '+f0.format(S.at(now).m3)+' m³</text>';
+    s+='<text x="'+(W-r-150)+'" y="'+(Y(fut(t1,true))+10)+'" text-anchor="end" fill="'+css('live')+'" font-weight="600">if repaired today</text>';
+    if(!L.repaired)s+='<text x="'+(W-r-4)+'" y="'+(Y(fut(t1,false))-10)+'" text-anchor="end" fill="'+css('accent')+'" font-weight="600">nightly shut-off only</text>';
+    $('chart').innerHTML=s+'</svg>';
+  }
+  /* comparison bars */
+  function bars(){
+    var rows=[['Billed to all 239 connections (May to October 2026 average)',112,'muted'],['Lost through this one leak, if under pressure all day',L.rate*24,'warn']],max=L.rate*24,s='';
+    rows.forEach(function(r){s+='<div style="margin:.9rem 0"><div style="font:500 .93rem/1.4 var(--display)">'+r[0]+'</div><div style="display:flex;align-items:center;gap:.7rem"><div style="height:1.6rem;border-radius:5px;background:var(--'+r[2]+');width:'+(r[1]/max*78)+'%"></div><b style="font:700 1.1rem var(--display);white-space:nowrap">'+f0.format(r[1])+' m³ a day</b></div></div>'});
+    $('bars').innerHTML=s;
+    $('p-day').textContent=f0.format(L.rate*24)+' m³';$('p-daykwh').textContent=f0.format(L.rate*24*S.kwhPerM3)+' kWh';
+    $('p-yr').textContent='About '+f0.format(Math.round(L.rate*24*365/1000)*1000)+' m³';$('p-yrkwh').textContent=f0.format(Math.round(L.rate*24*365*S.kwhPerM3/1000)*1000)+' kWh';
+  }
+  tick();clock();chart();bars();setInterval(tick,1000);setInterval(function(){clock();chart()},60000);
+})();
+</script>
+</body>
+</html>

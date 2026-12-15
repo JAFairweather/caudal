@@ -1,0 +1,122 @@
+/* Caudal shared styles.
+   Idea: water made visible. A pale water-grey ground, deep teal bands for the numbers,
+   real field photos, and one recurring drawing: a pipe with its pressure line above it. */
+:root{
+  --ground:#f1f5f5; --surface:#ffffff; --ink:#12292f; --muted:#51696f;
+  --line:#c9d8da; --deep:#0c4a57; --deeper:#083540; --on-deep:#eaf6f7; --accent:#0f7f93;
+  --live:#2bb673; --warn:#d9822b; --soft:#e2eeef;
+  --display:"Bricolage Grotesque","Avenir Next","Avenir","Segoe UI Semibold","Helvetica Neue",Arial,sans-serif;
+  --body:"Charter","Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0c1a1d; --surface:#132529; --ink:#e3eef0; --muted:#9ab3b8; --soft:#183037;
+    --line:#274147; --deep:#0f3a44; --deeper:#0a2a32; --on-deep:#e3f3f5; --accent:#5ec3d6; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0c1a1d; --surface:#132529; --ink:#e3eef0; --muted:#9ab3b8; --soft:#183037;
+  --line:#274147; --deep:#0f3a44; --deeper:#0a2a32; --on-deep:#e3f3f5; --accent:#5ec3d6; color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:18px/1.6 var(--body);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+.read{max-width:42rem}
+h1{font:700 clamp(2.2rem,6vw,3.9rem)/1.04 var(--display);margin:0 0 1.1rem;text-wrap:balance;letter-spacing:-.025em}
+h2{font:700 clamp(1.5rem,3.4vw,2.1rem)/1.15 var(--display);margin:0 0 .9rem;text-wrap:balance;letter-spacing:-.015em}
+h3{font:600 1.05rem/1.3 var(--display);margin:0 0 .3rem}
+p{margin:0 0 1rem}p:last-child{margin-bottom:0}
+.eyebrow{font:600 .8rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 .9rem}
+.note{font:400 .88rem/1.5 var(--display);color:var(--muted)}
+
+/* top bar */
+.bar{display:flex;align-items:center;gap:1.5rem;padding:1.1rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font:700 1.5rem/1 var(--display);letter-spacing:-.02em}
+.logo svg{width:2.2rem;height:2.2rem}
+.logo .ring{stroke:var(--accent)}.logo .flow{stroke:var(--ink)}.logo .node{fill:var(--ink)}
+.bar nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font:500 .93rem/1.6 var(--display)}
+.bar nav a{color:var(--ink);text-decoration:none}.bar nav a:hover{color:var(--accent);text-decoration:underline}
+
+/* hero */
+.hero{padding:2.2rem 0 0}
+.lede{font-size:1.2rem;color:var(--muted);max-width:40rem}
+.es{font-style:italic;color:var(--muted);font-size:1rem;margin-top:.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{font:600 .95rem/1 var(--display);padding:.8rem 1.1rem;border-radius:999px;text-decoration:none;border:1.5px solid var(--accent);color:var(--accent)}
+.btn.solid{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
+.pipefig{margin-top:1.6rem}
+.pipefig svg{width:100%;height:auto;display:block}
+.pipefig text{font:500 13px var(--display);fill:var(--muted)}
+.pipefig .t-strong{fill:var(--ink);font-weight:600}
+.pipefig .flowdash{stroke-dasharray:14 22;animation:flow 2.4s linear infinite}
+.pipefig .drop{animation:drip 1.6s ease-in infinite}
+.pipefig .drop.d2{animation-delay:.5s}.pipefig .drop.d3{animation-delay:1s}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(38px);opacity:0}}
+
+/* bands */
+.band{background:var(--deep);color:var(--on-deep);padding:2.2rem 0}
+.band.dark{background:var(--deeper)}
+.band a{color:var(--on-deep)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.n{font:700 clamp(1.6rem,4.6vw,2.4rem)/1.05 var(--display);font-variant-numeric:tabular-nums;display:block;letter-spacing:-.02em}
+.nums p{font:400 .92rem/1.4 var(--display);margin:.45rem 0 0;opacity:.88}
+
+/* ticker */
+.ticker{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1.5rem;align-items:end}
+.ticker .lab{font:600 .78rem/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0 0 .5rem}
+.ticker .big{font:700 clamp(2rem,6vw,3.4rem)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em;display:block;white-space:nowrap}
+.ticker .unit{font:500 1rem/1.3 var(--display);opacity:.85;display:block;margin-top:.35rem}
+.state{font:500 .95rem/1.45 var(--display);margin:1.3rem 0 0;display:flex;gap:.6rem;align-items:flex-start;opacity:.95}
+.dot{flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--warn);margin-top:.35rem}
+.dot.on{background:var(--live);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #2bb67399}100%{box-shadow:0 0 0 .7rem #2bb67300}}
+
+/* sections */
+section{padding:3.2rem 0;border-top:1px solid var(--line)}
+section.plain{border-top:0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:1.3rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem}
+.card p{font-size:.96rem;line-height:1.5}
+.card .k{font:700 .8rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.6rem}
+.story{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem;counter-reset:s}
+.story figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;counter-increment:s}
+.story img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.story figcaption{padding:.8rem .9rem 1rem;font:400 .9rem/1.45 var(--display)}
+.story figcaption b{display:block;font-weight:600;margin-bottom:.2rem}
+.story figcaption b::before{content:counter(s) ". ";color:var(--accent)}
+.fig{margin:1.4rem 0 0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig img{width:100%}
+.fig figcaption{background:var(--surface);color:var(--muted);padding:.7rem 1rem;font:400 .88rem/1.45 var(--display);border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.thumbs img{border:1px solid var(--line);border-radius:8px;background:#fff;aspect-ratio:3/4;object-fit:cover;object-position:top;width:100%}
+table{width:100%;border-collapse:collapse;font:400 .93rem/1.45 var(--display);margin-top:1rem}
+.scroll{overflow-x:auto}
+th,td{text-align:left;padding:.65rem .8rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+td.s{white-space:nowrap}
+.pill{display:inline-block;font:600 .74rem/1 var(--display);padding:.32rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.on{border-color:var(--accent);color:var(--accent)}
+.pill.live{border-color:var(--live);color:var(--live)}
+.pill.wait{border-color:var(--warn);color:var(--warn)}
+
+/* network card: the same block is used for every water network */
+.netcard{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--net,#0b5c8a);border-radius:10px;padding:1.3rem 1.4rem;margin-top:1.3rem}
+.netcard .emblem{width:6.5rem;height:6.5rem}
+.netcard h3{font-size:1.4rem;margin-bottom:.1rem}
+.netcard .place{font:500 .9rem/1.4 var(--display);color:var(--muted);margin:0 0 .7rem}
+.facts{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:0 0 .8rem;padding:0;list-style:none}
+.facts li{font:500 .82rem/1 var(--display);padding:.4rem .6rem;border-radius:6px;background:var(--soft)}
+.facts b{font-weight:700}
+footer{padding:2.2rem 0 3rem;border-top:1px solid var(--line);font:400 .88rem/1.5 var(--display);color:var(--muted)}
+footer .logo{font-size:1.1rem;margin-bottom:.7rem}footer .logo svg{width:1.5rem;height:1.5rem}
+
+@media (max-width:860px){.story{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.ticker{grid-template-columns:1fr 1fr}.ticker>div:first-child{grid-column:1/-1}}
+@media (max-width:640px){.nums,.three{grid-template-columns:1fr}body{font-size:17px}.netcard{grid-template-columns:1fr}.bar nav{margin-left:0}.ticker{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pipefig .flowdash,.pipefig .drop,.dot.on{animation:none}html{scroll-behavior:auto}}

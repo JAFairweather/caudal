@@ -4,74 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caudal</title>
-<meta name="claude:search" content="The home page of Caudal, an open project that helps small community-run water systems find leaks, monitor their pumps and teach people how their water system works. A single reading column in teal and grey with tables of open-source leak detection tools and their status. Also called a project landing page or about page.">
+<meta name="claude:search" content="The home page of Caudal, an open project that helps small community-run water systems find leaks, monitor their pumps and teach people how their water system works. It has a logo, a drawing of a leaking pipe with its pressure line, a live counter of litres and kilowatt-hours saved, field photos from Esterones in Costa Rica, and tables of open-source leak detection tools. Also called a project landing page or about page.">
 <meta name="description" content="Caudal: open tools that help small, community-run water systems understand, monitor and protect their water.">
-<style>
-/* Layout idea: one calm reading column on a pale water-grey ground; a single
-   deep-teal band carries the three numbers; section rules are thin water lines. */
-:root{
-  --ground:#f1f5f5; --surface:#ffffff; --ink:#12292f; --muted:#51696f;
-  --line:#c9d8da; --deep:#0c4a57; --on-deep:#eaf6f7; --accent:#0f7f93;
-  --display:"Avenir Next","Avenir","Segoe UI Semibold","Helvetica Neue",Arial,sans-serif;
-  --body:"Charter","Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --ground:#0c1a1d; --surface:#132529; --ink:#e3eef0; --muted:#9ab3b8;
-    --line:#274147; --deep:#0f3a44; --on-deep:#e3f3f5; --accent:#5ec3d6; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --ground:#0c1a1d; --surface:#132529; --ink:#e3eef0; --muted:#9ab3b8;
-  --line:#274147; --deep:#0f3a44; --on-deep:#e3f3f5; --accent:#5ec3d6; color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--ink);font:18px/1.6 var(--body)}
-a{color:var(--accent);text-underline-offset:.15em}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.wrap{max-width:44rem;margin:0 auto;padding:0 1.25rem}
-header.top{padding:3.5rem 0 2.5rem}
-.mark{font:600 .95rem/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-h1{font:600 clamp(2rem,6vw,3rem)/1.12 var(--display);margin:.9rem 0 1rem;text-wrap:balance;letter-spacing:-.01em}
-.lede{font-size:1.15rem;color:var(--muted);margin:0;max-width:38rem}
-.es{font-style:italic;color:var(--muted);margin-top:1rem;font-size:1rem}
-nav{font:400 .92rem/1.6 var(--display);margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}
-h2{font:600 1.45rem/1.25 var(--display);margin:0 0 .8rem;text-wrap:balance}
-h3{font:600 1.02rem/1.3 var(--display);margin:0 0 .3rem}
-section{padding:2.4rem 0;border-top:1px solid var(--line)}
-p{margin:0 0 1rem}
-p:last-child{margin-bottom:0}
-.band{background:var(--deep);color:var(--on-deep);padding:2rem 0}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.nums div{min-width:0}
-.n{font:600 clamp(1.5rem,4.6vw,2.1rem)/1.1 var(--display);font-variant-numeric:tabular-nums;display:block}
-.nums p{font:400 .92rem/1.4 var(--display);margin:.4rem 0 0;opacity:.88}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:1.2rem}
-.three div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem}
-.three p{font-size:.96rem;line-height:1.5}
-table{width:100%;border-collapse:collapse;font:400 .93rem/1.45 var(--display);margin-top:1rem}
-.scroll{overflow-x:auto}
-th,td{text-align:left;padding:.6rem .7rem .6rem 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
-td.s{white-space:nowrap}
-.pill{display:inline-block;font:600 .74rem/1 var(--display);padding:.3rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.pill.on{border-color:var(--accent);color:var(--accent)}
-.note{font:400 .88rem/1.5 var(--display);color:var(--muted)}
-footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font:400 .88rem/1.5 var(--display);color:var(--muted)}
-@media (max-width:640px){.nums,.three{grid-template-columns:1fr}body{font-size:17px}}
-</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="caudal.css">
 </head>
 <body>
+<div class="wrap"><div class="bar">
+  <a class="logo" href=""><svg viewBox="0 0 64 64" aria-hidden="true"><path class="ring" d="M46.1 14.6A22 22 0 1 0 46.1 49.4" fill="none" stroke-width="7" stroke-linecap="round"/><path class="flow" d="M26 32h30" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="node" cx="26" cy="32" r="5.5"/></svg><span>caudal</span></a>
+  <nav><a href="#story">The story</a><a href="#kit">The kit</a><a href="#tech">Leak detection</a><a href="#education">Education</a><a href="#networks">Networks</a><a href="impact/index.html">Water saved</a></nav>
+</div></div>
 
-<header class="top"><div class="wrap">
-  <div class="mark">Caudal</div>
-  <h1>Open tools for the small water systems that serve most communities</h1>
-  <p class="lede">Small water systems lose water they cannot see. Caudal helps the people who run them understand, monitor and protect their water, using low-cost measurements, open-source leak detection and AI that explains the physics in plain language.</p>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">Open tools for community water systems</p>
+  <h1>Small water systems lose water they cannot see. Caudal makes it visible.</h1>
+  <p class="lede">Caudal helps the people who run small water systems understand, monitor and protect their water, using low-cost measurements, open-source leak detection and AI that explains the physics in plain language.</p>
   <p class="es">Caudal: el flujo de agua que pasa por un punto. Herramientas abiertas para acueductos comunales y sistemas pequeños.</p>
-  <nav><a href="#problem">The problem</a><a href="#kit">The kit</a><a href="#tech">Leak detection technology</a><a href="#education">Education</a><a href="#model">The model</a><a href="#esterones">Esterones</a><a href="#status">Status</a></nav>
+  <div class="cta"><a class="btn solid" href="#story">See how one village found its leak</a><a class="btn" href="impact/index.html">Water and power saved</a></div>
+  <figure class="pipefig" style="margin-left:0;margin-right:0">
+<svg viewBox="0 0 1100 300" role="img" aria-label="Drawing of a buried water main with a leak. The pressure line above it falls toward the leak and is flat beyond it.">
+  <!-- pressure line -->
+  <path d="M90 70 L650 150 L1040 150" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M90 70 L1040 70" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 7"/>
+  <g fill="var(--surface)" stroke="var(--accent)" stroke-width="3"><circle cx="230" cy="90" r="7"/><circle cx="370" cy="110" r="7"/><circle cx="510" cy="130" r="7"/><circle cx="650" cy="150" r="7"/><circle cx="790" cy="150" r="7"/><circle cx="930" cy="150" r="7"/></g>
+  <text x="96" y="56">pressure with no leak</text>
+  <text class="t-strong" x="330" y="86">pressure falls toward the leak</text>
+  <text class="t-strong" x="760" y="136">and stays flat beyond it</text>
+  <!-- ground and pipe -->
+  <path d="M40 196 H1060" stroke="var(--line)" stroke-width="2"/>
+  <rect x="40" y="150" width="50" height="46" rx="4" fill="var(--soft)" stroke="var(--deep)" stroke-width="3"/>
+  <rect x="43" y="166" width="44" height="27" fill="var(--accent)" opacity=".55"/>
+  <text x="40" y="142">tank</text>
+  <path d="M65 196 V236 H1060" fill="none" stroke="var(--deep)" stroke-width="14" stroke-linejoin="round"/>
+  <path class="flowdash" d="M65 200 V236 H650" fill="none" stroke="var(--on-deep)" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <g stroke="var(--muted)" stroke-width="2"><path d="M230 229 V196"/><path d="M370 229 V196"/><path d="M510 229 V196"/><path d="M790 229 V196"/><path d="M930 229 V196"/></g>
+  <g fill="var(--muted)"><rect x="223" y="184" width="14" height="12" rx="2"/><rect x="363" y="184" width="14" height="12" rx="2"/><rect x="503" y="184" width="14" height="12" rx="2"/><rect x="783" y="184" width="14" height="12" rx="2"/><rect x="923" y="184" width="14" height="12" rx="2"/></g>
+  <g fill="var(--accent)"><circle class="drop" cx="644" cy="248" r="4.5"/><circle class="drop d2" cx="652" cy="248" r="4.5"/><circle class="drop d3" cx="660" cy="248" r="4.5"/></g>
+  <path d="M650 150 V226" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 6"/>
+  <text class="t-strong" x="672" y="272" style="fill:var(--warn)">the leak</text>
+  <text x="196" y="178">a tap at each house</text>
+</svg>
+</figure>
 </div></header>
+
+<div class="band dark" id="ticker"><div class="wrap">
+  <div class="ticker">
+    <div><p class="lab">Saved so far by leaks found with Caudal</p><span class="big" id="tk-l">0</span><span class="unit">litres of water</span></div>
+    <div><span class="big" id="tk-kwh">0</span><span class="unit">kWh of pumping electricity</span></div>
+    <div><span class="big" id="tk-kw">0</span><span class="unit">kW of pumping avoided right now</span></div>
+  </div>
+  <p class="state"><span class="dot" id="tk-dot"></span><span><span id="tk-state">Loading the counter.</span> <a href="impact/index.html">How this is counted</a></span></p>
+</div></div>
 
 <div class="band"><div class="wrap nums">
   <div><span class="n">126 billion m³</span><p>of treated water lost by utilities worldwide each year, about 30% of supply</p></div>
@@ -81,96 +67,130 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font:400 .88rem/1.5 
 
 <main class="wrap">
 
-<section id="problem">
-  <h2>The problem</h2>
-  <p>Most water systems are small. They are run by a volunteer board or one part-time operator, with paper records, an ageing network and almost no instruments. When a tank runs dry, the usual answer is to pump harder or ration water, because nobody can see where the water is going.</p>
+<section id="problem" class="plain">
+  <div class="read">
+  <p class="eyebrow">The problem</p>
+  <h2>Most water systems are small, and most are flying blind</h2>
+  <p>They are run by a volunteer board or one part-time operator, with paper records, an ageing network and almost no instruments. When a tank runs dry, the usual answer is to pump harder or ration water, because nobody can see where the water is going.</p>
   <p>The cost is larger than the water. A pump that runs around the clock to feed a leak wastes electricity and wears out. Where small US systems have been audited, about 30% of the water they supply earns no revenue. In our first village it was about half.</p>
+  </div>
+</section>
+
+<section id="story">
+  <p class="eyebrow">The first system: Esterones, Costa Rica</p>
+  <h2>How a village found its leak in three weeks</h2>
+  <div class="read"><p>Esterones is a coastal village with 239 connections, one well and one tank, run by a volunteer water association. In late 2026 its tank was running dry every day. The volunteers, with remote engineering support and Claude, an AI system made by Anthropic, narrowed the loss from "somewhere among 239 connections" to about 130 m of buried pipe.</p></div>
+  <div class="story">
+    <figure><img src="img/meter.jpg" alt="The electricity meter at the pump house" loading="lazy"><figcaption><b>Read the meter</b>Phone photos of the pump-house electricity meter showed the pump running 22 to 24 hours a day, lifting about twice the water that was billed.</figcaption></figure>
+    <figure><img src="img/valve.jpg" alt="A valve on the water main" loading="lazy"><figcaption><b>Close one valve at a time</b>At night, with the pump off, the crew shut each sector in turn and timed the tank level. One road drew most of the water.</figcaption></figure>
+    <figure><img src="img/gauge.jpg" alt="A pressure gauge held at a tap" loading="lazy"><figcaption><b>Walk the pressure</b>One gauge, read at taps along that road, showed pressure falling to a point and flat beyond it.</figcaption></figure>
+    <figure><img src="img/trench.jpg" alt="The trench dug at the leak, with standing water" loading="lazy"><figcaption><b>Dig</b>On 14 December 2026 the crew dug there and found the leak, about 8 m³ an hour. The supply was shut off when this photo was taken.</figcaption></figure>
+  </div>
+  <figure class="fig" style="margin-left:0;margin-right:0"><img src="img/leak-map.jpg" alt="Map of the night sector test in Esterones showing the water drawn by each sector, with the Buena Vista road marked as the main suspect" loading="lazy"><figcaption>The night sector test of 9 December 2026, drawn on open map data. Each colour is the water one sector drew with the pump off. The red road is where the leak was later dug up.</figcaption></figure>
 </section>
 
 <section id="kit">
-  <h2>What Caudal does</h2>
-  <p>Caudal is a kit in three layers. Each one is useful without the others, and all of it is open.</p>
+  <p class="eyebrow">What Caudal does</p>
+  <h2>A kit in three layers</h2>
+  <div class="read"><p>Each layer is useful without the others, and all of it is open.</p></div>
   <div class="three">
-    <div><h3>Learn</h3><p>Short videos, handouts and a public wiki that explain a system to the people who depend on it, built from that system's own data, in their language.</p></div>
-    <div><h3>Measure</h3><p>Field tests a volunteer can run with a phone, a pressure gauge, a bucket and a stopwatch, and low-cost sensors that show where the water goes.</p></div>
-    <div><h3>Monitor</h3><p>Pump and pressure telemetry, with an AI assistant that notices changes and walks the operator through the next test.</p></div>
+    <div class="card"><span class="k">Learn</span><p>Short videos, handouts and a public wiki that explain a system to the people who depend on it, built from that system's own data, in their language.</p></div>
+    <div class="card"><span class="k">Measure</span><p>Field tests a volunteer can run with a phone, a pressure gauge, a bucket and a stopwatch, and low-cost sensors that show where the water goes.</p></div>
+    <div class="card"><span class="k">Monitor</span><p>Pump and pressure telemetry, with an AI assistant that notices changes and walks the operator through the next test.</p></div>
   </div>
 </section>
 
 <section id="tech">
-  <h2>Open-source leak detection technology</h2>
-  <p>Professional leak detection equipment costs $3,000 to $4,500 for a single handheld unit, and a survey by a specialist firm costs more. Caudal is designing open hardware and software that a small system can build or buy for a fraction of that, with every design file published.</p>
+  <p class="eyebrow">Open-source leak detection</p>
+  <h2>Tools a small system can build or buy for a fraction of the usual price</h2>
+  <div class="read"><p>Professional leak detection equipment costs $3,000 to $4,500 for a single handheld unit, and a survey by a specialist firm costs more. Caudal is designing open hardware and software, with every design file published.</p></div>
   <div class="scroll"><table>
-    <thead><tr><th>Tool</th><th>How it finds water loss</th><th>Parts cost</th></tr></thead>
+    <thead><tr><th>Tool</th><th>How it finds water loss</th><th>Parts cost</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td>Meter-photo log</td><td>Photos of the pump-house electricity meter become pump run hours and daily volumes. A pump that never rests is the first sign of a leak</td><td class="s">A phone</td></tr>
-      <tr><td>Night sector test</td><td>With the pump off, close one valve at a time and time the tank level. The sector that drains the tank holds the leak</td><td class="s">A tape measure</td></tr>
-      <tr><td>Pressure walk</td><td>Read one gauge at taps along a road at night. Pressure falls towards a leak and stays flat beyond it</td><td class="s">About $30</td></tr>
-      <tr><td>Pump-house monitor</td><td>Logs pump state, current, voltage and discharge pressure to a web dashboard</td><td class="s">About $350</td></tr>
-      <tr><td>Pressure-sensor network</td><td>Solar-powered radio sensors on the mains report pressure continuously, flag a new leak and narrow its location</td><td class="s">$1,100 to $2,900</td></tr>
-      <tr><td>Oído acoustic detector</td><td>A handheld ground microphone and pipe probe tuned for the low-frequency sound of leaks in plastic pipe</td><td class="s">$520 to $630</td></tr>
+      <tr><td>Meter-photo log</td><td>Photos of the pump-house electricity meter become pump run hours and daily volumes. A pump that never rests is the first sign of a leak</td><td class="s">A phone</td><td class="s"><span class="pill on">In use</span></td></tr>
+      <tr><td>Night sector test</td><td>With the pump off, close one valve at a time and time the tank level. The sector that drains the tank holds the leak</td><td class="s">A tape measure</td><td class="s"><span class="pill on">In use</span></td></tr>
+      <tr><td>Pressure walk</td><td>Read one gauge at taps along a road at night. Pressure falls towards a leak and stays flat beyond it</td><td class="s">About $30</td><td class="s"><span class="pill on">In use</span></td></tr>
+      <tr><td>Network model</td><td>A hydraulic model of the village, corrected with each reading, that estimates where the leak is</td><td class="s">Free software</td><td class="s"><span class="pill on">In use</span></td></tr>
+      <tr><td>Pump-house monitor</td><td>Logs pump state, current, voltage and discharge pressure to a web dashboard</td><td class="s">About $350</td><td class="s"><span class="pill">Tested on a simulator</span></td></tr>
+      <tr><td>Pressure-sensor network</td><td>Solar-powered radio sensors on the mains report pressure continuously, flag a new leak and narrow its location</td><td class="s">$1,100 to $2,900</td><td class="s"><span class="pill">Designed</span></td></tr>
+      <tr><td>Oído acoustic detector</td><td>A handheld ground microphone and pipe probe tuned for the low-frequency sound of leaks in plastic pipe</td><td class="s">$520 to $630</td><td class="s"><span class="pill">Designed</span></td></tr>
+      <tr><td>Learning across networks</td><td>Models that improve as more systems contribute data</td><td class="s"></td><td class="s"><span class="pill">Planned</span></td></tr>
     </tbody>
   </table></div>
-  <p class="note">The first three are in use. The monitor's software is written and tested on a simulator. The sensor network and the acoustic detector are designed and not yet built.</p>
 </section>
 
 <section id="education">
-  <h2>Education: a community that understands its water</h2>
-  <p>A water system works only if the people who use it understand it. Leaks get reported, tanks get filled slowly, and a volunteer board can explain a rate or a repair when neighbours know how the system works. Caudal treats teaching as part of the engineering.</p>
-  <p>For each system, Caudal turns the data into material people can follow:</p>
-  <div class="three">
-    <div><h3>How our system works</h3><p>Where the water comes from, how the pump, tank and pipes fit together, and how pressure behaves in a network fed by gravity.</p></div>
-    <div><h3>What we measured</h3><p>Each test explained step by step, with the raw numbers first and the conclusion after, so people can check the reasoning.</p></div>
-    <div><h3>What each of us can do</h3><p>Plain guidance for households, such as filling a roof tank slowly, and for operators, such as reading the meter each day.</p></div>
+  <p class="eyebrow">Education</p>
+  <h2>A community that understands its water</h2>
+  <div class="split">
+    <div>
+      <p>A water system works only if the people who use it understand it. Leaks get reported, tanks get filled slowly, and a volunteer board can explain a rate or a repair when neighbours know how the system works. Caudal treats teaching as part of the engineering.</p>
+      <p>For each system, Caudal turns the data into material people can follow: how the system works, what was measured, with the raw numbers first and the conclusion after, and what each household and operator can do.</p>
+      <p>In Esterones this has produced six explainer videos in Spanish and English, printed handouts, and a public wiki in three languages. The same templates can be regenerated for any system from its own data and translated into its own language.</p>
+    </div>
+    <div>
+      <div class="thumbs"><img src="img/handout-why.jpg" alt="Handout: why does the tank run dry?" loading="lazy"><img src="img/handout-fill.jpg" alt="Handout: please fill your tank slowly" loading="lazy"><img src="img/handout-story.jpg" alt="Handout: why the tank ran dry and why the pump now rests" loading="lazy"></div>
+      <p class="note" style="margin-top:.7rem">Three of the Esterones handouts. Each exists in Spanish and English.</p>
+    </div>
   </div>
-  <p style="margin-top:1.2rem">In Esterones this has produced six explainer videos in Spanish and English, printed handouts, and a public wiki in three languages. The same templates can be regenerated for any system from its own data and translated into its own language.</p>
 </section>
 
 <section id="model">
-  <h2>The idea underneath: a model of each network</h2>
+  <p class="eyebrow">The idea underneath</p>
+  <h2>A model of each network, corrected by every measurement</h2>
+  <div class="read">
   <p>A water network obeys known physics, yet every real one has hidden state: where the pipes actually run, how rough they are, which valves are half closed, where the leaks are. Finding a leak means inferring that hidden state from a few noisy readings.</p>
-  <p>Caudal builds a model of each network and corrects it with every measurement. Each system that joins adds an example: a network, its readings, and what was found when someone dug. One village gives a physics model with wide error bars. A thousand give a learned picture of how small networks behave and fail, so the next operator gets a useful answer from fewer readings and cheaper sensors.</p>
+  <p>Each system that joins adds an example: a network, its readings, and what was found when someone dug. One village gives a physics model with wide error bars. A thousand give a learned picture of how small networks behave and fail, so the next operator gets a useful answer from fewer readings and cheaper sensors.</p>
+  </div>
+  <figure class="fig" style="margin-left:0;margin-right:0"><img src="img/network.jpg" alt="The Esterones network drawn as nodes and pipes, with the night draw of each sector" loading="lazy"><figcaption>Esterones as the model sees it: a tank, 17 pipes and the valves between them, with the night draw measured for each sector.</figcaption></figure>
 </section>
 
-<section id="esterones">
-  <h2>The first system: Esterones, Costa Rica</h2>
-  <p>Esterones is a coastal village in Guanacaste with 239 connections, one well and one 122 m³ tank, run by a volunteer water association. In late 2026 its tank was running dry every day. Energy records showed the pump had been running 22 to 24 hours a day for months, while billed water was about half of what the pump lifted.</p>
-  <p>In three weeks the volunteers, with remote engineering support and Claude, an AI system made by Anthropic, narrowed the loss from "somewhere among 239 connections" to about 130 m of buried pipe. They used photos of the electricity meter, timed tank readings, night tests that closed one valve at a time, free satellite images, a pressure gauge walked along one road, and an open-source hydraulic model. On 14 December 2026 the crew dug there and found the leak, about 8 m³ an hour.</p>
-  <p>Everything is published as it happens, in English, Spanish and German.</p>
-  <p><a href="https://esterones.caudal.earth/">Read the Esterones wiki</a> · <a href="https://esterones.caudal.earth/?lang=es">en español</a></p>
-</section>
-
-<section id="status">
-  <h2>What exists today</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>Piece</th><th>What it does</th><th>Status</th></tr></thead>
-    <tbody>
-      <tr><td>Field test guides</td><td>Tank tests, night sector tests, pressure walks, meter-photo logs</td><td class="s"><span class="pill on">In use</span></td></tr>
-      <tr><td>Teaching material</td><td>Six explainer videos, handouts and a trilingual wiki</td><td class="s"><span class="pill on">In use</span></td></tr>
-      <tr><td>Network model</td><td>Hydraulic model and leak-location estimate for one village</td><td class="s"><span class="pill on">In use</span></td></tr>
-      <tr><td>Pump telemetry</td><td>Reads the pump controller and shows run hours, starts and energy on a web dashboard</td><td class="s"><span class="pill">Tested on a simulator</span></td></tr>
-      <tr><td>Pressure-sensor network</td><td>Solar radio sensors that flag a new leak and narrow its location</td><td class="s"><span class="pill">Designed</span></td></tr>
-      <tr><td>Acoustic leak detector</td><td>Handheld ground microphone for leaks in plastic pipe</td><td class="s"><span class="pill">Designed</span></td></tr>
-      <tr><td>Learning across networks</td><td>Models that improve as more systems contribute data</td><td class="s"><span class="pill">Planned</span></td></tr>
-    </tbody>
-  </table></div>
+<section id="networks">
+  <p class="eyebrow">Networks</p>
+  <h2>Each water system gets its own site</h2>
+  <div class="read"><p>Every network Caudal works with has its own emblem, drawn from the shape of its land, and its own public wiki where everything is published as it happens.</p></div>
+  <div class="netcard" style="--net:#0b5c8a"><img class="emblem" src="networks/esterones.svg" alt=""><div><h3>Esterones</h3><p class="place">Sámara, Guanacaste, Costa Rica · Caudal network no. 1, since Nov 2026</p><ul class="facts"><li><b>239</b> connections</li><li><b>1</b> well</li><li><b>122 m³</b> tank</li><li>Run by <b>ASADA Esterones</b></li></ul><a href="https://esterones.caudal.earth/">Open the Esterones wiki</a> · <a href="https://esterones.caudal.earth/?lang=es">en español</a></div></div>
 </section>
 
 <section>
-  <h2>What is possible</h2>
+  <p class="eyebrow">What is possible</p>
+  <div class="read">
+  <h2>About 54 million m³ of water a year at 5% adoption</h2>
   <p>If the kit reached 5% of the small systems in the United States and Latin America, and recovered 30% of what each one loses, it would save about 54 million m³ of water a year. That is enough for about 1.5 million people, along with about 27 GWh of pumping electricity.</p>
   <p class="note">This is our own estimate. It assumes 45,000 US systems producing 300 m³ a day and losing 20%, and 180,000 Latin American systems producing 100 m³ a day and losing 40%. Sources for the published figures on this page: Liemberger and Wyatt (global losses), the US EPA inventory as reported by the Congressional Research Service (US systems), UNESCO (Latin American organisations), and a 2015 Oklahoma audit of 40 small systems (30%).</p>
+  </div>
 </section>
 
 <section>
-  <h2>Who is behind it</h2>
+  <p class="eyebrow">Who is behind it</p>
+  <div class="read">
   <p>Caudal grew out of work with the water association of Esterones, whose volunteers took every measurement. The project was founded by James Fairweather, a mechanical engineer who spent almost 30 years in technology. The analysis, software and teaching material are built with Claude.</p>
   <p>Caudal is at an early stage and is looking for partner water systems, funders and contributors.</p>
+  </div>
 </section>
 
 </main>
+<footer><div class="wrap">
+  <a class="logo" href=""><svg viewBox="0 0 64 64" aria-hidden="true"><path class="ring" d="M46.1 14.6A22 22 0 1 0 46.1 49.4" fill="none" stroke-width="7" stroke-linecap="round"/><path class="flow" d="M26 32h30" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="node" cx="26" cy="32" r="5.5"/></svg><span>caudal</span></a>
+  <div>Caudal is Spanish for a flow of water. Nothing on this site names households or shows individual bills.</div>
+</div></footer>
 
-<footer><div class="wrap">Caudal is Spanish for a flow of water. Nothing on this site names households or shows individual bills.</div></footer>
-
+<script src="savings.js"></script>
+<script>
+(function(){
+  var S=window.CAUDAL_SAVINGS,f0=new Intl.NumberFormat('en-US',{maximumFractionDigits:0}),f2=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),f1=new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+  var $=function(i){return document.getElementById(i)};
+  function tick(){
+    var a=S.at(Date.now());
+    $('tk-l').textContent=f0.format(a.litres);$('tk-kwh').textContent=f2.format(a.kwh);$('tk-kw').textContent=f1.format(a.kw);
+    $('tk-dot').className='dot'+(a.rate>0?' on':'');
+    var L=S.leaks[0];
+    $('tk-state').textContent=L.repaired&&a.rate>0?'Counting now: the leak found in Esterones is repaired, so '+f1.format(a.rate)+' m³ an hour is no longer lost.':
+      a.rate>0?'Counting now: the leaking section in Esterones is shut for the night, so '+f1.format(a.rate)+' m³ an hour is not leaking. This counter is simulated from the measured leak rate.':
+      'Paused: the leak found in Esterones is dug up but not yet repaired, and the line is open for daytime service. Counting resumes at 8 PM Costa Rica time.';
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>

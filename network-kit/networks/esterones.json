@@ -1,0 +1,21 @@
+{
+  "id": "esterones",
+  "number": 1,
+  "name": "Esterones",
+  "place": "Sámara, Guanacaste, Costa Rica",
+  "operator": "ASADA Esterones",
+  "since": {"en": "Nov 2026", "es": "nov. 2026", "de": "Nov. 2026"},
+  "url": "https://esterones.caudal.earth/",
+  "colour": "#0b5c8a",
+  "deep": "#0a3c5a",
+  "accent": "#f2b35e",
+  "coastal": true,
+  "profile": [[0, 28], [0.2, 15], [0.42, 70], [0.6, 22], [0.78, 9], [1, 1]],
+  "source_at": 1,
+  "tank_at": 2,
+  "facts": [
+    {"n": "239", "en": "connections", "es": "conexiones", "de": "Anschlüsse"},
+    {"n": "1", "en": "well", "es": "pozo", "de": "Brunnen"},
+    {"n": "122 m³", "en": "tank", "es": "de tanque", "de": "Tank"}
+  ]
+}
