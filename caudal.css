@@ -120,3 +120,9 @@ footer .logo{font-size:1.1rem;margin-bottom:.7rem}footer .logo svg{width:1.5rem;
 @media (max-width:860px){.story{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.ticker{grid-template-columns:1fr 1fr}.ticker>div:first-child{grid-column:1/-1}}
 @media (max-width:640px){.nums,.three{grid-template-columns:1fr}body{font-size:17px}.netcard{grid-template-columns:1fr}.bar nav{margin-left:0}.ticker{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pipefig .flowdash,.pipefig .drop,.dot.on{animation:none}html{scroll-behavior:auto}}
+
+/* language switcher */
+.langs{display:flex;gap:.25rem}
+.langs button{font:600 .78rem/1 var(--display);padding:.45rem .55rem;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.langs button.on{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
+@media (max-width:640px){.langs{order:2;margin-left:auto}.bar nav{order:3;width:100%}}

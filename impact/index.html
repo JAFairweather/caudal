@@ -16,6 +16,7 @@
 <div class="wrap"><div class="bar">
   <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="ring" d="M46.1 14.6A22 22 0 1 0 46.1 49.4" fill="none" stroke-width="7" stroke-linecap="round"/><path class="flow" d="M26 32h30" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="node" cx="26" cy="32" r="5.5"/></svg><span>caudal</span></a>
   <nav><a href="../index.html#story">The story</a><a href="../index.html#kit">The kit</a><a href="../index.html#tech">Leak detection</a><a href="../index.html#education">Education</a><a href="../index.html#networks">Networks</a><a href="../impact/index.html">Water saved</a></nav>
+  <div class="langs" role="group" aria-label="Language"><button data-lang="en" lang="en">EN</button><button data-lang="es" lang="es">ES</button><button data-lang="fr" lang="fr">FR</button><button data-lang="de" lang="de">DE</button></div>
 </div></div>
 
 <header class="hero"><div class="wrap">
@@ -55,8 +56,8 @@
   <h2>One leak, compared with the whole village</h2>
   <div id="bars" style="margin-top:1rem"></div>
   <div class="three">
-    <div class="card"><span class="k">Per day, once repaired</span><p><b id="p-day"></b> of water and <b id="p-daykwh"></b> of pumping electricity, if the line is under pressure around the clock.</p></div>
-    <div class="card"><span class="k">Per year</span><p><b id="p-yr"></b> of water and <b id="p-yrkwh"></b>. These are upper figures: the leak rate was measured at night, when pressure is highest.</p></div>
+    <div class="card"><span class="k">Per day, once repaired</span><p id="p-day"></p></div>
+    <div class="card"><span class="k">Per year</span><p id="p-yr"></p></div>
     <div class="card"><span class="k">Not counted here</span><p>The months of water and electricity lost before the leak was found, and the wear on a pump that ran 22 to 24 hours a day.</p></div>
   </div>
 </section>
@@ -66,7 +67,7 @@
   <h2>Leaks found</h2>
   <div class="scroll"><table>
     <thead><tr><th>Network</th><th>Leak</th><th>Rate</th><th>Located</th><th>Status</th><th>Saved so far</th></tr></thead>
-    <tbody id="ledger"></tbody>
+    <tbody id="ledger" data-noi18n></tbody>
   </table></div>
 </section>
 
@@ -89,30 +90,31 @@
 </div></footer>
 
 <script src="../savings.js"></script>
+<script src="../i18n.js"></script>
 <script>
 (function(){
-  var S=window.CAUDAL_SAVINGS,H=3600e3,D=24*H,L=S.leaks[0];
-  var f0=new Intl.NumberFormat('en-US',{maximumFractionDigits:0}),f2=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),f1=new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+  var S=window.CAUDAL_SAVINGS,C=window.CI,H=3600e3,D=24*H,L=S.leaks[0],f0,f1,f2;
+  function fmts(){f0=C.nf({maximumFractionDigits:0});f2=C.nf({minimumFractionDigits:2,maximumFractionDigits:2});f1=C.nf({minimumFractionDigits:1,maximumFractionDigits:1})}
   var $=function(i){return document.getElementById(i)};
   var css=function(v){return 'var(--'+v+')'};
   function tick(){
     var a=S.at(Date.now());
     $('tk-l').textContent=f0.format(a.litres);$('tk-kwh').textContent=f2.format(a.kwh);$('tk-kw').textContent=f1.format(a.kw);
     $('tk-dot').style.display=a.rate>0?'':'none';$('tk-dot').className='dot on';
-    $('tk-state').textContent=L.repaired?'The leak is repaired. '+f1.format(L.rate)+' m³ an hour is no longer lost.':'Saving about '+f1.format(a.rate)+' m³ an hour now, averaged over the day. The full repair will save '+f1.format(L.rate)+'.';
-    var st=L.repaired?'<span class="pill live">Repaired</span>':'<span class="pill wait">Found and dug up, shut 14 h a day, repair pending</span>';
-    $('ledger').innerHTML='<tr><td>'+L.network+'</td><td>'+L.name+'</td><td class="s">'+L.rate+' m³/h</td><td class="s">14 Dec 2026</td><td>'+st+'</td><td class="s">'+f0.format(a.m3)+' m³ · '+f0.format(a.kwh)+' kWh</td></tr>';
+    $('tk-state').textContent=L.repaired?C.f('The leak is repaired. {0} m³ an hour is no longer lost.',f1.format(L.rate)):C.f('Saving about {0} m³ an hour now, averaged over the day. The full repair will save {1}.',f1.format(a.rate),f1.format(L.rate));
+    var st=L.repaired?'<span class="pill live">'+C.t('Repaired')+'</span>':'<span class="pill wait">'+C.t('Found and dug up, shut 14 h a day, repair pending')+'</span>';
+    $('ledger').innerHTML='<tr><td>'+C.t(L.network)+'</td><td>'+C.t(L.name)+'</td><td class="s">'+L.rate+' m³/h</td><td class="s">'+C.t('14 Dec 2026')+'</td><td>'+st+'</td><td class="s">'+f0.format(a.m3)+' m³ · '+f0.format(a.kwh)+' kWh</td></tr>';
   }
   /* 24-hour clock bar */
   function clock(){
     var W=1000,x=function(h){return 20+h/24*(W-40)},now=new Date(Date.now()+L.utcOffset*H),h=now.getUTCHours()+now.getUTCMinutes()/60;
-    var s='<svg viewBox="0 0 1000 120" role="img" aria-label="24 hour bar: the leaking line is shut from 8 PM to 5 AM and from 11 AM to 4 PM, and open for service from 5 to 11 AM and 4 to 8 PM" style="width:100%;height:auto;display:block;font:500 13px var(--display)">';
+    var s='<svg viewBox="0 0 1000 120" role="img" aria-label="'+C.t('24 hour bar: the leaking line is shut from 8 PM to 5 AM and from 11 AM to 4 PM, and open for service from 5 to 11 AM and 4 to 8 PM')+'" style="width:100%;height:auto;display:block;font:500 13px var(--display)">';
     if(L.repaired){s+='<rect x="20" y="36" width="960" height="40" rx="6" fill="'+css('live')+'"/>'}
     else{s+='<rect x="20" y="36" width="960" height="40" rx="6" fill="'+css('soft')+'" stroke="'+css('line')+'"/>';
-      L.shut.forEach(function(w){s+='<rect x="'+x(w[0])+'" y="36" width="'+(x(w[1])-x(w[0]))+'" height="40" fill="'+css('live')+'"/><text x="'+x((w[0]+w[1])/2)+'" y="61" text-anchor="middle" fill="#fff" font-weight="600">shut: saving</text>'});
-      [[5,11],[16,20]].forEach(function(w){s+='<text x="'+x((w[0]+w[1])/2)+'" y="61" text-anchor="middle" fill="'+css('ink')+'" font-weight="600">water on</text>'})}
-    [0,5,11,16,20,24].forEach(function(t){s+='<text x="'+x(t)+'" y="98" text-anchor="'+(t==0?'start':t==24?'end':'middle')+'" fill="'+css('muted')+'">'+(t==0||t==24?'midnight':t<12?t+' AM':(t-12)+' PM')+'</text><path d="M'+x(t)+' 76v7" stroke="'+css('muted')+'"/>'});
-    s+='<path d="M'+x(h)+' 26V82" stroke="'+css('ink')+'" stroke-width="3"/><text x="'+x(h)+'" y="18" text-anchor="'+(h>21?'end':h<3?'start':'middle')+'" fill="'+css('ink')+'" font-weight="700">now</text></svg>';
+      L.shut.forEach(function(w){s+='<rect x="'+x(w[0])+'" y="36" width="'+(x(w[1])-x(w[0]))+'" height="40" fill="'+css('live')+'"/><text x="'+x((w[0]+w[1])/2)+'" y="61" text-anchor="middle" fill="#fff" font-weight="600">'+C.t('shut: saving')+'</text>'});
+      [[5,11],[16,20]].forEach(function(w){s+='<text x="'+x((w[0]+w[1])/2)+'" y="61" text-anchor="middle" fill="'+css('ink')+'" font-weight="600">'+C.t('water on')+'</text>'})}
+    [0,5,11,16,20,24].forEach(function(t){s+='<text x="'+x(t)+'" y="98" text-anchor="'+(t==0?'start':t==24?'end':'middle')+'" fill="'+css('muted')+'">'+(t==0||t==24?C.t('midnight'):C.lang=='en'?(t<12?t+' AM':(t-12)+' PM'):t+':00')+'</text><path d="M'+x(t)+' 76v7" stroke="'+css('muted')+'"/>'});
+    s+='<path d="M'+x(h)+' 26V82" stroke="'+css('ink')+'" stroke-width="3"/><text x="'+x(h)+'" y="18" text-anchor="'+(h>21?'end':h<3?'start':'middle')+'" fill="'+css('ink')+'" font-weight="700">'+C.t('now')+'</text></svg>';
     $('clock').innerHTML=s;
   }
   /* cumulative chart */
@@ -120,29 +122,30 @@
     var t0=Date.parse('2026-12-14T00:00:00-06:00'),now=Date.now(),t1=Math.max(now,t0+2*D)+14*D,W=1000,Ht=380,l=64,r=20,t=20,b=44;
     var fut=function(ms,full){var m=S.at(now).m3;if(full)return m+(ms-now)/H*L.rate;return S.at(ms).m3};
     var ymax=Math.max(fut(t1,true),10),X=function(ms){return l+(ms-t0)/(t1-t0)*(W-l-r)},Y=function(v){return Ht-b-v/ymax*(Ht-t-b)};
-    var step=ymax>2000?1000:ymax>800?500:ymax>300?200:100,s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Cumulative water saved since 14 December 2026" style="width:100%;height:auto;display:block;font:500 13px var(--display)">';
+    var step=ymax>2000?1000:ymax>800?500:ymax>300?200:100,s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+C.t('Cumulative water saved since 14 December 2026')+'" style="width:100%;height:auto;display:block;font:500 13px var(--display)">';
     for(var v=0;v<=ymax;v+=step)s+='<path d="M'+l+' '+Y(v)+'H'+(W-r)+'" stroke="'+css('line')+'"/><text x="'+(l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" fill="'+css('muted')+'">'+f0.format(v)+'</text>';
-    s+='<text x="'+l+'" y="12" fill="'+css('muted')+'">m³ saved</text>';
+    s+='<text x="'+l+'" y="12" fill="'+css('muted')+'">'+C.t('m³ saved')+'</text>';
     var days=Math.round((t1-t0)/D),every=days>40?14:days>20?4:2;
-    for(var d=0;d<=days;d+=every){var ms=t0+d*D,dt=new Date(ms+L.utcOffset*H);s+='<text x="'+X(ms)+'" y="'+(Ht-b+20)+'" text-anchor="middle" fill="'+css('muted')+'">'+dt.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getUTCMonth()]+'</text>'}
+    for(var d=0;d<=days;d+=every){var ms=t0+d*D,dt=new Date(ms+L.utcOffset*H);s+='<text x="'+X(ms)+'" y="'+(Ht-b+20)+'" text-anchor="middle" fill="'+css('muted')+'">'+new Intl.DateTimeFormat(C.lang=='en'?'en-GB':C.lang,{day:'numeric',month:'short',timeZone:'UTC'}).format(dt)+'</text>'}
     var line=function(a,bb,fn){var pts=[];for(var ms=a;ms<=bb;ms+=H)pts.push(X(ms).toFixed(1)+' '+Y(fn(ms)).toFixed(1));pts.push(X(bb).toFixed(1)+' '+Y(fn(bb)).toFixed(1));return 'M'+pts.join('L')};
     s+='<path d="'+line(now,t1,function(ms){return fut(ms,true)})+'" fill="none" stroke="'+css('live')+'" stroke-width="2.5" stroke-dasharray="7 6"/>';
     if(!L.repaired)s+='<path d="'+line(now,t1,function(ms){return fut(ms,false)})+'" fill="none" stroke="'+css('accent')+'" stroke-width="2.5" stroke-dasharray="7 6"/>';
     s+='<path d="'+line(t0,now,function(ms){return S.at(ms).m3})+'" fill="none" stroke="'+css('accent')+'" stroke-width="4" stroke-linejoin="round"/>';
-    s+='<circle cx="'+X(now)+'" cy="'+Y(S.at(now).m3)+'" r="6" fill="'+css('accent')+'"/><text x="'+(X(now)+10)+'" y="'+(Y(S.at(now).m3)-14)+'" fill="'+css('ink')+'" font-weight="700">now: '+f0.format(S.at(now).m3)+' m³</text>';
-    s+='<text x="'+(W-r-150)+'" y="'+(Y(fut(t1,true))+10)+'" text-anchor="end" fill="'+css('live')+'" font-weight="600">if repaired today</text>';
-    if(!L.repaired)s+='<text x="'+(W-r-4)+'" y="'+(Y(fut(t1,false))-10)+'" text-anchor="end" fill="'+css('accent')+'" font-weight="600">water schedule only</text>';
+    s+='<circle cx="'+X(now)+'" cy="'+Y(S.at(now).m3)+'" r="6" fill="'+css('accent')+'"/><text x="'+(X(now)+10)+'" y="'+(Y(S.at(now).m3)-14)+'" fill="'+css('ink')+'" font-weight="700">'+C.t('now')+': '+f0.format(S.at(now).m3)+' m³</text>';
+    s+='<text x="'+(W-r-150)+'" y="'+(Y(fut(t1,true))+10)+'" text-anchor="end" fill="'+css('live')+'" font-weight="600">'+C.t('if repaired today')+'</text>';
+    if(!L.repaired)s+='<text x="'+(W-r-4)+'" y="'+(Y(fut(t1,false))-10)+'" text-anchor="end" fill="'+css('accent')+'" font-weight="600">'+C.t('water schedule only')+'</text>';
     $('chart').innerHTML=s+'</svg>';
   }
   /* comparison bars */
   function bars(){
-    var rows=[['Billed to all 239 connections (May to October 2026 average)',112,'muted'],['Lost through this one leak, if under pressure all day',L.rate*24,'warn']],max=L.rate*24,s='';
-    rows.forEach(function(r){s+='<div style="margin:.9rem 0"><div style="font:500 .93rem/1.4 var(--display)">'+r[0]+'</div><div style="display:flex;align-items:center;gap:.7rem"><div style="height:1.6rem;border-radius:5px;background:var(--'+r[2]+');width:'+(r[1]/max*78)+'%"></div><b style="font:700 1.1rem var(--display);white-space:nowrap">'+f0.format(r[1])+' m³ a day</b></div></div>'});
+    var rows=[[C.t('Billed to all 239 connections (May to October 2026 average)'),112,'muted'],[C.t('Lost through this one leak, if under pressure all day'),L.rate*24,'warn']],max=L.rate*24,s='';
+    rows.forEach(function(r){s+='<div style="margin:.9rem 0"><div style="font:500 .93rem/1.4 var(--display)">'+r[0]+'</div><div style="display:flex;align-items:center;gap:.7rem"><div style="height:1.6rem;border-radius:5px;background:var(--'+r[2]+');width:'+(r[1]/max*78)+'%"></div><b style="font:700 1.1rem var(--display);white-space:nowrap">'+C.f('{0} m³ a day',f0.format(r[1]))+'</b></div></div>'});
     $('bars').innerHTML=s;
-    $('p-day').textContent=f0.format(L.rate*24)+' m³';$('p-daykwh').textContent=f0.format(L.rate*24*S.kwhPerM3)+' kWh';
-    $('p-yr').textContent='About '+f0.format(Math.round(L.rate*24*365/1000)*1000)+' m³';$('p-yrkwh').textContent=f0.format(Math.round(L.rate*24*365*S.kwhPerM3/1000)*1000)+' kWh';
+    $('p-day').innerHTML=C.f('<b>{0} m³</b> of water and <b>{1} kWh</b> of pumping electricity, if the line is under pressure around the clock.',f0.format(L.rate*24),f0.format(L.rate*24*S.kwhPerM3));
+    $('p-yr').innerHTML=C.f('<b>About {0} m³</b> of water and <b>{1} kWh</b>. These are upper figures: the leak rate was measured at night, when pressure is highest.',f0.format(Math.round(L.rate*24*365/1000)*1000),f0.format(Math.round(L.rate*24*365*S.kwhPerM3/1000)*1000));
   }
-  tick();clock();chart();bars();setInterval(tick,1000);setInterval(function(){clock();chart()},60000);
+  function all(){fmts();tick();clock();chart();bars()}
+  document.addEventListener('caudal-lang',all);C.init();setInterval(tick,1000);setInterval(function(){clock();chart()},60000);
 })();
 </script>
 </body>
