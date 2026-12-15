@@ -2,7 +2,7 @@
    Language: ?lang=es|fr|de|en, then the last choice, then the browser language. */
 (function () {
   var D = window.CAUDAL_I18N || {}, LANGS = ['en', 'es', 'fr', 'de'];
-  var SEL = 'h1,h2,h3,p,figcaption,th,td,li,.btn,.bar nav a,.unit,.n,.k,.state a,.netcard a,footer .wrap>div,.pipefig text';
+  var SEL = '.gloss,h1,h2,h3,p,figcaption,th,td,li,.btn,.bar nav a,.unit,.n,.k,.state a,.netcard a,footer .wrap>div,.pipefig text';
   var C = window.CI = { lang: 'en' };
   C.t = function (s) { var d = D[C.lang]; return (d && d[s]) || s; };
   C.f = function (s) { var a = arguments; return C.t(s).replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); };
