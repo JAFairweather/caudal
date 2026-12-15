@@ -54,7 +54,7 @@
   <div class="ticker">
     <div><p class="lab">Saved so far by leaks found with Caudal</p><span class="big" id="tk-l">0</span><span class="unit">litres of water</span></div>
     <div><span class="big" id="tk-kwh">0</span><span class="unit">kWh of pumping electricity</span></div>
-    <div><span class="big" id="tk-kw">0</span><span class="unit">kW of pumping avoided right now</span></div>
+    <div><span class="big" id="tk-kw">0</span><span class="unit">kW of pumping avoided, on average</span></div>
   </div>
   <p class="state"><span class="dot" id="tk-dot"></span><span><span id="tk-state">Loading the counter.</span> <a href="impact/index.html">How this is counted</a></span></p>
 </div></div>
@@ -183,11 +183,9 @@
   function tick(){
     var a=S.at(Date.now());
     $('tk-l').textContent=f0.format(a.litres);$('tk-kwh').textContent=f2.format(a.kwh);$('tk-kw').textContent=f1.format(a.kw);
-    $('tk-dot').className='dot'+(a.rate>0?' on':'');
+    $('tk-dot').style.display=a.rate>0?'':'none';$('tk-dot').className='dot on';
     var L=S.leaks[0];
-    $('tk-state').textContent=L.repaired&&a.rate>0?'Counting now: the leak found in Esterones is repaired, so '+f1.format(a.rate)+' m³ an hour is no longer lost.':
-      a.rate>0?'Counting now: the leaking section in Esterones is shut for the night, so '+f1.format(a.rate)+' m³ an hour is not leaking. This counter is simulated from the measured leak rate.':
-      'Paused: the leak found in Esterones is dug up but not yet repaired, and the line is open for daytime service. Counting resumes at 8 PM Costa Rica time.';
+    $('tk-state').textContent=L.repaired?'The leak found in Esterones is repaired. '+f1.format(L.rate)+' m³ an hour is no longer lost.':'From the leak found in Esterones on 14 December 2026. The town\'s water schedule is already saving about '+f1.format(a.rate)+' m³ an hour, and the full repair will save '+f1.format(L.rate)+'.';
   }
   tick();setInterval(tick,1000);
 })();

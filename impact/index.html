@@ -21,14 +21,14 @@
 <header class="hero"><div class="wrap">
   <p class="eyebrow">Impact</p>
   <h1>Water and power saved</h1>
-  <p class="lede">Every leak found with Caudal goes in a ledger with its measured rate. Savings are counted only while that leak is shut off or repaired, and not before.</p>
+  <p class="lede">Every leak found with Caudal goes in a ledger with its measured rate. We are saving water slowly now, and will save more when the full repair goes in.</p>
 </div></header>
 
 <div class="band dark" style="margin-top:2rem"><div class="wrap">
   <div class="ticker">
     <div><p class="lab">Saved so far</p><span class="big" id="tk-l">0</span><span class="unit">litres of water</span></div>
     <div><span class="big" id="tk-kwh">0</span><span class="unit">kWh of pumping electricity</span></div>
-    <div><span class="big" id="tk-kw">0</span><span class="unit">kW of pumping avoided right now</span></div>
+    <div><span class="big" id="tk-kw">0</span><span class="unit">kW of pumping avoided, on average</span></div>
   </div>
   <p class="state"><span class="dot" id="tk-dot"></span><span id="tk-state">Loading the counter.</span></p>
 </div></div>
@@ -37,17 +37,17 @@
 
 <section class="plain">
   <p class="eyebrow">Today in Esterones</p>
-  <h2>The leak is found, but not yet repaired</h2>
-  <div class="read"><p>The leak on the Buena Vista main was dug up on 14 December 2026. Until the pipe is repaired, the leaking section is shut each night and opened for service by day. So the counter runs at night and pauses by day. When the repair is done it will run around the clock.</p></div>
+  <h2>Finding the leak is already saving water</h2>
+  <div class="read"><p>The leak on the Buena Vista main was dug up on 14 December 2026. Because the town now knows where the water was going, it runs a water schedule that keeps the leaking line shut for 14 hours a day until the pipe is repaired. Water that would have leaked in those hours stays in the tank, and the pump runs less. When the repair is done, the saving will run around the clock.</p></div>
   <div id="clock" style="margin-top:1.4rem"></div>
-  <p class="note" style="margin-top:.6rem">One day in Costa Rica time. The marker is now. The nightly shut-off from 8 PM to 5 AM is assumed for every night since 14 December.</p>
+  <p class="note" style="margin-top:.6rem">One day in Costa Rica time. The marker is now. Water is on from 5 to 11 AM and from 4 to 8 PM.</p>
 </section>
 
 <section>
   <p class="eyebrow">Since the leak was found</p>
   <h2>Water saved, day by day</h2>
   <div id="chart" style="margin-top:1rem"></div>
-  <p class="note" style="margin-top:.6rem">Solid line: counted so far. Dashed lines: the next two weeks if the nightly shut-off simply continues, and if the pipe were repaired today.</p>
+  <p class="note" style="margin-top:.6rem">Solid line: counted so far. Dashed lines: the next two weeks if the water schedule simply continues, and if the pipe were repaired today.</p>
 </section>
 
 <section>
@@ -75,7 +75,7 @@
   <div class="read">
   <h2>How this is counted</h2>
   <p><b>Leak rate.</b> About 8 m³ an hour, from night tests on 9 and 12 December 2026: with the pump off, the fall of the tank level was timed with the leaking road open and then shut.</p>
-  <p><b>Water saved.</b> The leak rate multiplied by the hours the leak has been shut off or repaired. Hours when the line is open and still leaking count as zero.</p>
+  <p><b>Water saved.</b> Since the evening of 14 December 2026 the leaking line is shut 14 hours in every 24, so the counter runs at 14/24 of the leak rate, about 4.7 m³ an hour. After the repair it runs at the full rate.</p>
   <p><b>Electricity saved.</b> 0.52 kWh for each cubic metre, because the Esterones pump draws about 5.4 kW to lift 10.4 m³ an hour to the tank.</p>
   <p><b>Simulated, not metered.</b> The counter is arithmetic on a measured rate. There is no flow meter on the leak. A meter on the tank outlet is planned, and its readings will replace this estimate.</p>
   <p class="note">The data behind this page is one small file, <a href="../savings.js">savings.js</a>.</p>
@@ -98,23 +98,20 @@
   function tick(){
     var a=S.at(Date.now());
     $('tk-l').textContent=f0.format(a.litres);$('tk-kwh').textContent=f2.format(a.kwh);$('tk-kw').textContent=f1.format(a.kw);
-    $('tk-dot').className='dot'+(a.rate>0?' on':'');
-    $('tk-state').textContent=L.repaired&&a.rate>0?'Counting now: the leak is repaired.':a.rate>0?'Counting now: the leaking section is shut for the night, so '+f1.format(a.rate)+' m³ an hour is not leaking.':'Paused: the line is open for daytime service and the leak is not yet repaired. Counting resumes at 8 PM Costa Rica time.';
-    var st=L.repaired?'<span class="pill live">Repaired</span>':'<span class="pill wait">Dug up, shut at night, not yet repaired</span>';
+    $('tk-dot').style.display=a.rate>0?'':'none';$('tk-dot').className='dot on';
+    $('tk-state').textContent=L.repaired?'The leak is repaired. '+f1.format(L.rate)+' m³ an hour is no longer lost.':'Saving about '+f1.format(a.rate)+' m³ an hour now, averaged over the day. The full repair will save '+f1.format(L.rate)+'.';
+    var st=L.repaired?'<span class="pill live">Repaired</span>':'<span class="pill wait">Found and dug up, shut 14 h a day, repair pending</span>';
     $('ledger').innerHTML='<tr><td>'+L.network+'</td><td>'+L.name+'</td><td class="s">'+L.rate+' m³/h</td><td class="s">14 Dec 2026</td><td>'+st+'</td><td class="s">'+f0.format(a.m3)+' m³ · '+f0.format(a.kwh)+' kWh</td></tr>';
   }
   /* 24-hour clock bar */
   function clock(){
-    var p=L.periods[0],W=1000,x=function(h){return 20+h/24*(W-40)},now=new Date(Date.now()+L.utcOffset*H),h=now.getUTCHours()+now.getUTCMinutes()/60;
-    var s='<svg viewBox="0 0 1000 120" role="img" aria-label="24 hour bar: the leaking section is shut from 8 PM to 5 AM and open from 5 AM to 8 PM" style="width:100%;height:auto;display:block;font:500 13px var(--display)">';
+    var W=1000,x=function(h){return 20+h/24*(W-40)},now=new Date(Date.now()+L.utcOffset*H),h=now.getUTCHours()+now.getUTCMinutes()/60;
+    var s='<svg viewBox="0 0 1000 120" role="img" aria-label="24 hour bar: the leaking line is shut from 8 PM to 5 AM and from 11 AM to 4 PM, and open for service from 5 to 11 AM and 4 to 8 PM" style="width:100%;height:auto;display:block;font:500 13px var(--display)">';
     if(L.repaired){s+='<rect x="20" y="36" width="960" height="40" rx="6" fill="'+css('live')+'"/>'}
-    else{s+='<rect x="20" y="36" width="960" height="40" rx="6" fill="'+css('warn')+'" opacity=".35"/>'
-      +'<rect x="'+x(0)+'" y="36" width="'+(x(p.endHour)-x(0))+'" height="40" fill="'+css('live')+'"/>'
-      +'<rect x="'+x(p.startHour)+'" y="36" width="'+(x(24)-x(p.startHour))+'" height="40" fill="'+css('live')+'"/>'
-      +'<text x="'+x(2.5)+'" y="61" text-anchor="middle" fill="#fff" font-weight="600">shut: saving</text>'
-      +'<text x="'+x(12.5)+'" y="61" text-anchor="middle" fill="'+css('ink')+'" font-weight="600">open for service: still leaking</text>'
-      +'<text x="'+x(22)+'" y="61" text-anchor="middle" fill="#fff" font-weight="600">shut: saving</text>'}
-    [0,5,8,12,16,20,24].forEach(function(t){s+='<text x="'+x(t)+'" y="98" text-anchor="'+(t==0?'start':t==24?'end':'middle')+'" fill="'+css('muted')+'">'+(t==0||t==24?'midnight':t==12?'noon':t<12?t+' AM':(t-12)+' PM')+'</text><path d="M'+x(t)+' 76v7" stroke="'+css('muted')+'"/>'});
+    else{s+='<rect x="20" y="36" width="960" height="40" rx="6" fill="'+css('soft')+'" stroke="'+css('line')+'"/>';
+      L.shut.forEach(function(w){s+='<rect x="'+x(w[0])+'" y="36" width="'+(x(w[1])-x(w[0]))+'" height="40" fill="'+css('live')+'"/><text x="'+x((w[0]+w[1])/2)+'" y="61" text-anchor="middle" fill="#fff" font-weight="600">shut: saving</text>'});
+      [[5,11],[16,20]].forEach(function(w){s+='<text x="'+x((w[0]+w[1])/2)+'" y="61" text-anchor="middle" fill="'+css('ink')+'" font-weight="600">water on</text>'})}
+    [0,5,11,16,20,24].forEach(function(t){s+='<text x="'+x(t)+'" y="98" text-anchor="'+(t==0?'start':t==24?'end':'middle')+'" fill="'+css('muted')+'">'+(t==0||t==24?'midnight':t<12?t+' AM':(t-12)+' PM')+'</text><path d="M'+x(t)+' 76v7" stroke="'+css('muted')+'"/>'});
     s+='<path d="M'+x(h)+' 26V82" stroke="'+css('ink')+'" stroke-width="3"/><text x="'+x(h)+'" y="18" text-anchor="'+(h>21?'end':h<3?'start':'middle')+'" fill="'+css('ink')+'" font-weight="700">now</text></svg>';
     $('clock').innerHTML=s;
   }
@@ -134,7 +131,7 @@
     s+='<path d="'+line(t0,now,function(ms){return S.at(ms).m3})+'" fill="none" stroke="'+css('accent')+'" stroke-width="4" stroke-linejoin="round"/>';
     s+='<circle cx="'+X(now)+'" cy="'+Y(S.at(now).m3)+'" r="6" fill="'+css('accent')+'"/><text x="'+(X(now)+10)+'" y="'+(Y(S.at(now).m3)-14)+'" fill="'+css('ink')+'" font-weight="700">now: '+f0.format(S.at(now).m3)+' m³</text>';
     s+='<text x="'+(W-r-150)+'" y="'+(Y(fut(t1,true))+10)+'" text-anchor="end" fill="'+css('live')+'" font-weight="600">if repaired today</text>';
-    if(!L.repaired)s+='<text x="'+(W-r-4)+'" y="'+(Y(fut(t1,false))-10)+'" text-anchor="end" fill="'+css('accent')+'" font-weight="600">nightly shut-off only</text>';
+    if(!L.repaired)s+='<text x="'+(W-r-4)+'" y="'+(Y(fut(t1,false))-10)+'" text-anchor="end" fill="'+css('accent')+'" font-weight="600">water schedule only</text>';
     $('chart').innerHTML=s+'</svg>';
   }
   /* comparison bars */
