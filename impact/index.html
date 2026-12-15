@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../caudal.css">
+<link rel="stylesheet" href="../caudal.css?v=3">
 </head>
 <body>
 <div class="wrap"><div class="bar">
-  <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="ring" d="M46.1 14.6A22 22 0 1 0 46.1 49.4" fill="none" stroke-width="7" stroke-linecap="round"/><path class="flow" d="M26 32h30" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="node" cx="26" cy="32" r="5.5"/></svg><span>caudal</span></a>
+  <a class="logo" href="../index.html"><svg width="35" height="35" viewBox="0 0 64 64" aria-hidden="true"><path class="ring" d="M46.1 14.6A22 22 0 1 0 46.1 49.4" fill="none" stroke-width="7" stroke-linecap="round"/><path class="flow" d="M26 32h30" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="node" cx="26" cy="32" r="5.5"/></svg><span>caudal</span></a>
   <nav><a href="../index.html#story">The story</a><a href="../index.html#kit">The kit</a><a href="../index.html#tech">Tools</a><a href="../index.html#education">Education</a><a href="../index.html#networks">Networks</a><a href="../impact/index.html">Water saved</a></nav>
   <div class="langs" role="group" aria-label="Language"><button data-lang="en" lang="en">EN</button><button data-lang="es" lang="es">ES</button><button data-lang="fr" lang="fr">FR</button><button data-lang="de" lang="de">DE</button></div>
 </div></div>
@@ -79,18 +79,18 @@
   <p><b>Water saved.</b> Since the evening of 14 December 2026 the leaking line is shut 14 hours in every 24, so the counter runs at 14/24 of the leak rate, about 4.7 m³ an hour. After the repair it runs at the full rate.</p>
   <p><b>Electricity saved.</b> 0.52 kWh for each cubic metre, because the Esterones pump draws about 5.4 kW to lift 10.4 m³ an hour to the tank.</p>
   <p><b>Simulated, not metered.</b> The counter is arithmetic on a measured rate. There is no flow meter on the leak. A meter on the tank outlet is planned, and its readings will replace this estimate.</p>
-  <p class="note">The data behind this page is one small file, <a href="../savings.js">savings.js</a>.</p>
+  <p class="note">The data behind this page is one small file, <a href="../savings.js?v=3">savings.js</a>.</p>
   </div>
 </section>
 
 </main>
 <footer><div class="wrap">
-  <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="ring" d="M46.1 14.6A22 22 0 1 0 46.1 49.4" fill="none" stroke-width="7" stroke-linecap="round"/><path class="flow" d="M26 32h30" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="node" cx="26" cy="32" r="5.5"/></svg><span>caudal</span></a>
+  <a class="logo" href="../index.html"><svg width="35" height="35" viewBox="0 0 64 64" aria-hidden="true"><path class="ring" d="M46.1 14.6A22 22 0 1 0 46.1 49.4" fill="none" stroke-width="7" stroke-linecap="round"/><path class="flow" d="M26 32h30" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="node" cx="26" cy="32" r="5.5"/></svg><span>caudal</span></a>
   <div>Caudal is Spanish for a flow of water. Nothing on this site names households or shows individual bills.</div>
 </div></footer>
 
-<script src="../savings.js"></script>
-<script src="../i18n.js"></script>
+<script src="../savings.js?v=3"></script>
+<script src="../i18n.js?v=3"></script>
 <script>
 (function(){
   var S=window.CAUDAL_SAVINGS,C=window.CI,H=3600e3,D=24*H,L=S.leaks[0],f0,f1,f2;
