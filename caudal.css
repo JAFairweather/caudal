@@ -149,3 +149,4 @@ footer .logo{font-size:1.1rem;margin-bottom:.7rem}footer .logo svg{width:1.5rem;
 .showcase .fig{border-color:#ffffff2b}
 @media (max-width:860px){.tools{grid-template-columns:1fr}}
 @media (max-width:480px){.tool{grid-template-columns:1fr}.tico{width:3.6rem;height:3.6rem}}
+img{max-width:100%;height:auto}
