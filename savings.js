@@ -1,6 +1,7 @@
 /* Caudal savings ledger. One entry per leak found with Caudal methods.
-   Before the repair: the town's water schedule keeps the leaking line shut for part of each day,
-   so the counter runs steadily at the day's average (rate x shutHoursPerDay / 24).
+   Before the repair is confirmed: the counter runs at rate x shutHoursPerDay / 24. That was the town's
+   water schedule from 14 to 17 Dec 2026 (line shut 14 h a day). Since 17 Dec the leaking stretch is shut
+   off around the clock, but the lower rate is kept on purpose until the repair is confirmed.
    After the repair: it runs at the full leak rate.
    TO UPDATE WHEN THE LEAK IS FIXED: set "repaired" to the ISO time the repair was finished. */
 window.CAUDAL_SAVINGS = {
@@ -13,7 +14,7 @@ window.CAUDAL_SAVINGS = {
     located: "2026-12-14",
     utcOffset: -6,           // Costa Rica
     from: "2026-12-14T20:00:00-06:00",   // counting starts the evening of the dig
-    shutHoursPerDay: 14,     // water is on 5-11 AM and 4-8 PM; the line is shut the other 14 hours
+    shutHoursPerDay: 14,     // the 14-17 Dec schedule; kept as the counting rate until the repair is confirmed
     shut: [[0, 5], [11, 16], [20, 24]],
     repaired: null           // e.g. "2026-12-18T15:00:00-06:00"
   }]
